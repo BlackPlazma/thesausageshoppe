@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sausage Shoppe | Futuristic BBQ</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #ff4d00;
+            --secondary: #ff8c00;
+            --bg: #0a0a0b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1a0f00, #0a0a0b);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(255, 77, 0, 0.5);
+        }
+
+        .hero {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 { font-family: 'Orbitron'; font-size: 3rem; margin-bottom: 10px; }
+        .hero p { color: var(--secondary); font-weight: 600; letter-spacing: 2px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: var(--glass);
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+        }
+
+        .tab:hover, .tab.active {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 77, 0, 0.2);
+        }
+
+        .menu-item h3 { font-family: 'Orbitron'; color: #fff; margin-bottom: 10px; }
+
+        .price {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .description { font-size: 0.9rem; color: #aaa; margin-bottom: 20px; min-height: 40px; }
+
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 10px;
+            font-family: 'Orbitron';
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover { background: var(--primary); color: #fff; }
+
+        /* --- Footer Info --- */
+        .footer-info {
+            margin-top: 100px;
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.8);
+            border-top: 1px solid var(--primary);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .info-card i { font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+
+        /* --- NEW PROFESSIONAL FOOTER --- */
+        .dev-footer {
+            background: #000;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .footer-msg {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #bbb;
+            font-style: italic;
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        .contact-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .c-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-family: 'Orbitron';
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .c-item i { color: #fff; }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cart-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 20px var(--primary);
+            cursor: pointer; z-index: 100;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">The Sausage Shoppe</div>
+    </header>
+
+    <div class="hero">
+        <p>AUTHENTIC TEXAS BARBEQUE</p>
+        <h1>SMOKED TO PERFECTION</h1>
+        <div style="margin-top: 20px;">
+            <span class="tab active">DELIVERY</span>
+            <span class="tab">PICKUP</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="category-tabs">
+            <div class="tab active">POPULAR</div>
+            <div class="tab">PLATES</div>
+            <div class="tab">BY THE POUND</div>
+            <div class="tab">SANDWICHES</div>
+            <div class="tab">SIDES</div>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Sausage Plate</h3>
+                <span class="price">$18.00</span>
+                <p class="description">Homemade sausage served with two signature sides of your choice.</p>
+                <button class="btn-add">ADD TO ORDER</button>
+            </div>
+
+            <div class="menu-item">
+                <h3>Brisket Plate</h3>
+                <span class="price">$20.00</span>
+                <p class="description">Slow-smoked tender brisket served with two sides.</p>
+                <button class="btn-add">ADD TO ORDER</button>
+            </div>
+
+            <div class="menu-item">
+                <h3>Ribs Slab</h3>
+                <span class="price">$33.00</span>
+                <p class="description">Full slab of meaty, bone-in pork ribs, seasoned with our secret rub.</p>
+                <button class="btn-add">ADD TO ORDER</button>
+            </div>
+
+            <div class="menu-item">
+                <h3>Chopped Beef Sandwich</h3>
+                <span class="price">$16.00</span>
+                <p class="description">Served on a toasted bun with chips and a drink.</p>
+                <button class="btn-add">ADD TO ORDER</button>
+            </div>
+
+            <div class="menu-item">
+                <h3>Whole Chicken</h3>
+                <span class="price">$25.00</span>
+                <p class="description">Juicy, pit-smoked whole chicken. Perfect for families.</p>
+                <button class="btn-add">ADD TO ORDER</button>
+            </div>
+
+            <div class="menu-item">
+                <h3>Mac & Cheese</h3>
+                <span class="price">$6.00</span>
+                <p class="description">Creamy, 5-cheese blend macaroni. A customer favorite.</p>
+                <button class="btn-add">ADD TO ORDER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-info">
+        <div class="info-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>VISIT US</h3>
+            <p>3914 Miller Ave, Fort Worth, TX 76119</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-clock"></i>
+            <h3>HOURS</h3>
+            <p>Tue - Sat: 10:00 AM - 6:00 PM<br>Sun - Mon: Closed</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-phone-alt"></i>
+            <h3>CALL US</h3>
+            <p>682-899-1631</p>
+        </div>
+    </div>
+
+    <footer class="dev-footer">
+        <div class="container" style="padding:0;">
+            <p class="footer-msg">
+                "This is currently a functional prototype. Please check your inbox, as I have sent an email with all the relevant details. If you are satisfied with this direction, we can proceed to discuss the next steps, including any specific changes or refinements you’d like to see."
+            </p>
+            
+            <div class="contact-wrap">
+                <div class="c-item"><i class="fas fa-user-ninja"></i> Yash Raj</div>
+                <a href="tel:+919334692844" class="c-item"><i class="fas fa-phone"></i> +91 9334692844</a>
+                <a href="mailto:yashcreatorconnect@gmail.com" class="c-item"><i class="fas fa-envelope"></i> yashraj46478@gmail.com</a>
+            </div>
+
+            <p class="copyright">© 2026 Developer Edition • All Systems Operational</p>
+        </div>
+    </footer>
+
+    <div class="cart-float">
+        <i class="fas fa-shopping-basket" style="color: white; font-size: 1.5rem;"></i>
+        <div style="position: absolute; top: -5px; right: -5px; background: white; color: black; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold;">0</div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.btn-add').forEach(button => {
+            button.addEventListener('click', () => {
+                button.innerHTML = "ADDED +1";
+                button.style.background = "#22bb33";
+                button.style.borderColor = "#22bb33";
+                button.style.color = "white";
+                setTimeout(() => {
+                    button.innerHTML = "ADD TO ORDER";
+                    button.style.background = "transparent";
+                    button.style.borderColor = "#ff4d00";
+                    button.style.color = "#ff4d00";
+                }, 1500);
+            });
+        });
+
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
